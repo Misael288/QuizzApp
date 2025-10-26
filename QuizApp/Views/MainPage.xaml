@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuizApp.Views.MainPage"
+             Title="Inico">
+    <Grid
+        RowDefinitions="*,*,Auto">
+
+        <Grid 
+            Grid.Row="0"
+            Grid.Column="0"
+            
+            ColumnDefinitions="Auto,*,Auto">
+           
+            <ImageButton
+               Grid.Row="0"
+               Grid.Column="0" 
+                Source="arrow_left_nav_icon.png"/>
+
+            <Border 
+                Grid.Column="1"
+                Stroke="Gray"
+                BackgroundColor="LightGray">
+
+                <Label
+                    Text="¿La peninsula de Yucatán se encuentra al norte de México?"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    FontSize="Medium"
+                    HorizontalTextAlignment="Center"/>
+
+            </Border>
+
+            <ImageButton
+                    Source="arrow_right_nav_icon.png"
+                    Grid.Column="2"/>
+        </Grid>
+
+        <HorizontalStackLayout 
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            Spacing="36">
+
+
+            <Button
+                Text="Cierto"
+                VerticalOptions="Center"
+                
+              />
+            <Button Text="Falso"
+                   VerticalOptions="Center"/>
+        
+        
+        </HorizontalStackLayout>
+
+
+        <Label 
+            Margin="36"
+            HorizontalOptions="Center"
+            Grid.Row="2"
+            Grid.Column="0"
+            VerticalOptions="Center"
+            FontSize="Medium"
+            Text="¡Correcto!"/>
+    </Grid>
+    
+    
+</ContentPage>
