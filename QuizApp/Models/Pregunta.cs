@@ -4,6 +4,5 @@
     {
         public string Texto {  get; set; }=string.Empty;
         public bool RepuestoEsCierto {  get; set; }
-
     }
 }
