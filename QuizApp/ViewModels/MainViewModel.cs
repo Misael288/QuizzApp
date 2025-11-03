@@ -1,5 +1,6 @@
 ﻿using QuizzApp.Gui.Models;
 using System.ComponentModel;
+using System.Windows.Input;
 namespace QuizzApp.Gui.ViewModels
 {
     public class MainViewModel : INotifyPropertyChanged
@@ -7,8 +8,8 @@ namespace QuizzApp.Gui.ViewModels
         private BancoDePreguntas _preguntas;
         private Pregunta _preguntaActual;
 
-        private string _textoDeLaPregunta;
-        private string _textoDelResultado;
+        private string _textoDeLaPregunta=string.Empty;
+        private string _textoDelResultado=string.Empty;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -36,13 +37,27 @@ namespace QuizzApp.Gui.ViewModels
                     OnPropertyChanged(nameof(TextoDelResultado));
                 }
             }
-        }
+        } 
+
+        public ICommand PreguntaAnteriorCommand {private set; get; }
+        public ICommand PreguntaSiguienteCommand { private set; get; }
+        public ICommand CiertoCommand { private set; get; }
+        public ICommand FalsoCommand { private set; get; }
+
+
+
+
         public MainViewModel()
         {
             _preguntas = new BancoDePreguntas();
             _preguntaActual = _preguntas.GetPrimeraPregunta();
             TextoDeLaPregunta = _preguntaActual.Texto;
             TextoDelResultado = string.Empty;
+            PreguntaAnteriorCommand = new Command(IrAPreguntaAnterior);
+            PreguntaSiguienteCommand = new Command(IrAPreguntaSiguiente);
+            CiertoCommand = new Command<bool>(VerificarRespuesta);
+            FalsoCommand = new Command<bool>(VerificarRespuesta);
+
         }
 
         public void IrAPreguntaSiguiente()
@@ -72,7 +87,9 @@ namespace QuizzApp.Gui.ViewModels
         }
         private void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(
+                this, 
+                new PropertyChangedEventArgs(propertyName));
         }
     }
 }
