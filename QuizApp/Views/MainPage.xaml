@@ -4,65 +4,59 @@
              x:Class="QuizApp.Views.MainPage"
              Title="Inico">
     <Grid
-        RowDefinitions="*,*,Auto">
-
-        <Grid 
-            Grid.Row="0"
-            Grid.Column="0"
-            
-            ColumnDefinitions="Auto,*,Auto">
-           
+      RowDefinitions="*,*,Auto">
+        <Grid
+          Grid.Row="0"
+          Grid.Column="0"
+          ColumnDefinitions="Auto,*,Auto">
             <ImageButton
-               Grid.Row="0"
-               Grid.Column="0" 
-                Source="arrow_left_nav_icon.png"/>
-
-            <Border 
-                Grid.Column="1"
-                Stroke="Gray"
-                BackgroundColor="LightGray">
-
+              Source="arrow_left_nav_icon.png"
+              Clicked="OnPreviousQuestionButtonClicked"/>
+            <Border
+             Grid.Row="0"
+             Grid.Column="1"
+              Stroke="Gray"
+              BackgroundColor="LightGray">
                 <Label
-                    Text="¿La peninsula de Yucatán se encuentra al norte de México?"
-                    VerticalOptions="Center"
-                    HorizontalOptions="Center"
-                    FontSize="Medium"
-                    HorizontalTextAlignment="Center"/>
-
+                 Text="{Binding Path=TextoDeLaPregunta}"
+                  VerticalOptions="Center"
+                  HorizontalOptions="Center"
+                  FontSize="Medium"
+                  HorizontalTextAlignment="Center"></Label>
             </Border>
 
             <ImageButton
-                    Source="arrow_right_nav_icon.png"
-                    Grid.Column="2"/>
+              Grid.Row="0"
+              Grid.Column="2"
+              Source="arrow_right_nav_icon.png"
+              Clicked="OnNextQuestionButtonClicked"/>
         </Grid>
 
-        <HorizontalStackLayout 
-            Grid.Row="1"
-            HorizontalOptions="Center"
-            Spacing="36">
-
-
+        <HorizontalStackLayout
+          Grid.Row="1"
+          Grid.Column="0"
+          Spacing="36"
+          HorizontalOptions="Center">
             <Button
-                Text="Cierto"
-                VerticalOptions="Center"
-                
-              />
-            <Button Text="Falso"
-                   VerticalOptions="Center"/>
-        
-        
+              Text="Cierto"
+              VerticalOptions="Center"
+              Clicked="OnTrueButtonClicked"
+              TextColor="Black"/>
+            <Button
+              Text="Falso"
+              VerticalOptions="Center"
+              Clicked="OnFlaseButtonClicked"
+              TextColor="Black"/>
+
         </HorizontalStackLayout>
-
-
-        <Label 
-            Margin="36"
-            HorizontalOptions="Center"
-            Grid.Row="2"
-            Grid.Column="0"
-            VerticalOptions="Center"
-            FontSize="Medium"
-            Text="¡Correcto!"/>
+        <Label
+          Grid.Row="2"
+          Grid.Column="0"
+          Text="{Binding Path=TextoDelResultado}"
+          HorizontalOptions="Center"
+          VerticalOptions="Center"
+          FontSize="Medium"
+          TextColor="Black"
+          Margin="36"/>
     </Grid>
-    
-    
 </ContentPage>
