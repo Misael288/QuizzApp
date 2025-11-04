@@ -1,51 +1,18 @@
-﻿using QuizzApp.Gui.Models;
-using System.ComponentModel;
-using System.Windows.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using QuizzApp.Gui.Models;
 namespace QuizzApp.Gui.ViewModels
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public partial class MainViewModel : ObservableObject 
     {
         private BancoDePreguntas _preguntas;
         private Pregunta _preguntaActual;
 
-        private string _textoDeLaPregunta=string.Empty;
-        private string _textoDelResultado=string.Empty;
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public string TextoDeLaPregunta
-        {
-            get => _textoDeLaPregunta;
-            set
-            {
-                if (_textoDeLaPregunta != value)
-                {
-                    _textoDeLaPregunta = value;
-                    OnPropertyChanged(nameof(TextoDeLaPregunta));
-                }
-            }
-        }
-
-        public string TextoDelResultado
-        {
-            get => _textoDelResultado;
-            set
-            {
-                if (_textoDelResultado != value)
-                {
-                    _textoDelResultado = value;
-                    OnPropertyChanged(nameof(TextoDelResultado));
-                }
-            }
-        } 
-
-        public ICommand PreguntaAnteriorCommand {private set; get; }
-        public ICommand PreguntaSiguienteCommand { private set; get; }
-        public ICommand CiertoCommand { private set; get; }
-        public ICommand FalsoCommand { private set; get; }
-
-
-
+        [ObservableProperty]
+        private string? _textoDeLaPregunta;
+        
+            [ObservableProperty]
+        private string? _textoDelResultado;
 
         public MainViewModel()
         {
@@ -53,27 +20,23 @@ namespace QuizzApp.Gui.ViewModels
             _preguntaActual = _preguntas.GetPrimeraPregunta();
             TextoDeLaPregunta = _preguntaActual.Texto;
             TextoDelResultado = string.Empty;
-            PreguntaAnteriorCommand = new Command(IrAPreguntaAnterior);
-            PreguntaSiguienteCommand = new Command(IrAPreguntaSiguiente);
-            CiertoCommand = new Command<bool>(VerificarRespuesta);
-            FalsoCommand = new Command<bool>(VerificarRespuesta);
-
+            
         }
-
+        [RelayCommand]
         public void IrAPreguntaSiguiente()
         {
             _preguntaActual = _preguntas.GetSiguientePregunta();
             TextoDeLaPregunta = _preguntaActual.Texto;
             TextoDelResultado = string.Empty;
         }
-
+        [RelayCommand]
         public void IrAPreguntaAnterior()
         {
             _preguntaActual = _preguntas.GetPreguntaAnterior();
             TextoDeLaPregunta = _preguntaActual.Texto;
             TextoDelResultado = string.Empty;
         }
-
+        [RelayCommand]
         public void VerificarRespuesta(bool respuestaDelUsuario)
         {
             if (respuestaDelUsuario == _preguntaActual.RespuestaEsCierto)
@@ -85,11 +48,7 @@ namespace QuizzApp.Gui.ViewModels
                 TextoDelResultado = "¡Incorrecto!";
             }
         }
-        private void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(
-                this, 
-                new PropertyChangedEventArgs(propertyName));
-        }
+
+      
     }
 }
